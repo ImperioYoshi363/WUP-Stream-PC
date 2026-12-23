@@ -1,5 +1,5 @@
-WUP STREAM PC 1.0
-=================
+WUP STREAM PC 1.0.1
+===================
 
 Use a Wii U GamePad as your PC's screen and controller, or only as a controller. No Wii U needed while you play.
 
@@ -15,7 +15,8 @@ How to use it
 3. Open "WUP Stream PC.exe" and choose a language. If Windows asks about the network, allow private networks only.
    The program is not signed, so Windows may warn that it does not know it.
 4. When it says "GamePad found", choose the use and the controller, and press Connect.
-   If it is not found, enter the IP shown in the GamePad's menu.
+   It is found automatically. If it ever is not, press "Enter the IP": it is on the GamePad, in
+   Settings > Network > Wi-Fi, when you open your network.
 5. To finish, press Disconnect or close the window.
 
 Use

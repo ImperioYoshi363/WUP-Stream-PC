@@ -1,5 +1,5 @@
-WUP STREAM PC 1.0
-=================
+WUP STREAM PC 1.0.1
+===================
 
 Usa el GamePad de Wii U como pantalla y mando de la PC, o solo como mando. No hace falta la Wii U mientras juegas.
 
@@ -15,7 +15,8 @@ Cómo se usa
 3. Abre "WUP Stream PC.exe" y elige el idioma. Si Windows pregunta por la red, permite solo redes privadas.
    El programa no está firmado, así que Windows puede avisar de que no lo conoce.
 4. Cuando diga "GamePad encontrado", elige el uso y el mando, y pulsa Conectar.
-   Si no lo detecta, escribe la IP que aparece en el menú del GamePad.
+   Lo encuentra solo. Si alguna vez no lo hace, pulsa "Escribir la IP": está en el GamePad, en
+   Settings > Network > Wi-Fi, al abrir tu red.
 5. Para terminar, pulsa Desconectar o cierra la ventana.
 
 Uso

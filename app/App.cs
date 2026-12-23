@@ -23,7 +23,7 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("WUP Stream PC")]
 [assembly: AssemblyProduct("WUP Stream PC")]
 [assembly: AssemblyCopyright("ImperioYoshi363, GPL-3.0-or-later")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")]
 
 class App

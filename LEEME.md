@@ -9,7 +9,8 @@ Usa el **GamePad de Wii U** como pantalla y mando inalámbricos de tu PC con Win
   táctil es el ratón.
 - **Solo mando**: el GamePad muestra el logo del mando. Toca la pantalla para ocultarlo o mostrarlo.
 - Tus juegos ven un mando de **Xbox 360** (botones como en Xbox o como en Nintendo) o uno de **PS4** con **giroscopio**.
-- Encuentra el GamePad solo, o se conecta a la IP que escribas.
+- Encuentra el GamePad solo. Si tu red no lo permite, también puedes escribir su IP (en el GamePad: Settings > Network > Wi-Fi, abre
+  tu red).
 - En español, inglés, portugués y francés.
 
 ## Qué necesitas

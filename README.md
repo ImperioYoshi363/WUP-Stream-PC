@@ -9,7 +9,8 @@ Use a **Wii U GamePad** as your Windows PC's wireless screen and controller, or 
   is the mouse.
 - **Controller only**: the GamePad shows the controller's logo. Touch the screen to hide or show it.
 - Your games see an **Xbox 360** controller (Xbox or Nintendo button layout) or a **PS4** one with **gyroscope**.
-- Finds the GamePad by itself, or connects to the IP you enter.
+- Finds the GamePad by itself. If your network does not allow it, you can also enter its IP (on the GamePad:
+  Settings > Network > Wi-Fi, open your network).
 - In English, Spanish, Portuguese and French.
 
 ## What you need
