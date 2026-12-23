@@ -1,0 +1,170 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WUP Stream PC" Width="760" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="#0B121F" Foreground="#EFF7FF" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Panel" Color="#152032"/>
+    <SolidColorBrush x:Key="Borde" Color="#2B3E57"/>
+    <SolidColorBrush x:Key="Suave" Color="#A3B4C8"/>
+    <SolidColorBrush x:Key="Acento" Color="#31D4C3"/>
+    <Style x:Key="Foco">
+      <Setter Property="Control.Template"><Setter.Value><ControlTemplate>
+        <Rectangle Margin="-3" RadiusX="13" RadiusY="13" Stroke="#EFF7FF" StrokeThickness="2"/>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Titulo" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="15"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="2,16,0,8"/>
+    </Style>
+    <Style x:Key="Nota" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="{StaticResource Suave}"/><Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Tarjeta" TargetType="RadioButton">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#EFF7FF"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="M" Background="{StaticResource Panel}" BorderBrush="{StaticResource Borde}" BorderThickness="2" CornerRadius="10" Padding="14,10">
+          <ContentPresenter VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="M" Property="BorderBrush" Value="#4B6587"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="M" Property="BorderBrush" Value="{StaticResource Acento}"/><Setter TargetName="M" Property="Background" Value="#17343F"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="M" Property="Opacity" Value="0.55"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Principal" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Background" Value="#31D4C3"/><Setter Property="Foreground" Value="#06211F"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="M" Background="{TemplateBinding Background}" CornerRadius="10"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="M" Property="Opacity" Value="0.88"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="M" Property="Opacity" Value="0.72"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="M" Property="Background" Value="#26384F"/><Setter Property="Foreground" Value="#A3B4C8"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Discreto" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#EFF7FF"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="M" Background="{StaticResource Panel}" BorderBrush="{StaticResource Borde}" BorderThickness="1" CornerRadius="8" Padding="12,7"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="M" Property="BorderBrush" Value="#4B6587"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="M" Property="Opacity" Value="0.55"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Enlace" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{StaticResource Acento}"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border Background="Transparent" Padding="4"><TextBlock x:Name="T" Text="{TemplateBinding Content}"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="TextDecorations" Value="Underline"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+  <ScrollViewer x:Name="Contenido" VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel Margin="24,18,24,22">
+      <DockPanel>
+        <Image x:Name="Icono" Width="40" Height="40"/>
+        <Button x:Name="CambiarIdioma" Style="{StaticResource Discreto}" DockPanel.Dock="Right" VerticalAlignment="Center" ToolTip="{DynamicResource t_cambiar_idioma}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center"/>
+            <TextBlock x:Name="IdiomaActual" Margin="8,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <TextBlock Text="WUP Stream PC" FontSize="25" FontWeight="SemiBold" Margin="12,0,0,0" VerticalAlignment="Center"/>
+      </DockPanel>
+
+      <Border Background="{StaticResource Panel}" CornerRadius="10" Padding="16,13" Margin="0,14,0,0">
+        <StackPanel>
+          <DockPanel>
+            <Ellipse x:Name="Punto" Width="12" Height="12" Fill="#F2B632" VerticalAlignment="Center"/>
+            <Button x:Name="CambiarIp" Style="{StaticResource Enlace}" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+            <TextBlock x:Name="Estado" FontSize="17" FontWeight="SemiBold" Margin="11,0,8,2" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+          </DockPanel>
+          <TextBlock x:Name="Ayuda" Style="{StaticResource Nota}" Margin="23,4,0,0"/>
+          <StackPanel x:Name="PanelIp" Orientation="Horizontal" Margin="23,10,0,0">
+            <Label Content="{DynamicResource t_ip}" Target="{Binding ElementName=Ip}" Foreground="#EFF7FF" Padding="0" VerticalAlignment="Center"/>
+            <TextBox x:Name="Ip" Width="170" MaxLength="15" Margin="12,0,0,0" Padding="8,5" FontSize="15" Background="#0B121F" Foreground="#EFF7FF" CaretBrush="#EFF7FF" BorderBrush="#4B6587"/>
+            <TextBlock x:Name="AvisoIp" Style="{StaticResource Nota}" Foreground="#F2B632" Margin="12,0,0,0" Width="300" VerticalAlignment="Center"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <StackPanel x:Name="Opciones">
+        <TextBlock Style="{StaticResource Titulo}" Text="{DynamicResource t_uso}"/>
+        <UniformGrid Columns="2" Margin="-5,0">
+          <RadioButton x:Name="ModoPantalla" GroupName="modo" Style="{StaticResource Tarjeta}" Margin="5,0" AutomationProperties.Name="{DynamicResource t_pantalla}">
+            <StackPanel><TextBlock Text="{DynamicResource t_pantalla}" FontSize="15" FontWeight="SemiBold"/>
+              <TextBlock Style="{StaticResource Nota}" Text="{DynamicResource t_pantalla_nota}"/></StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="ModoMando" GroupName="modo" Style="{StaticResource Tarjeta}" Margin="5,0" AutomationProperties.Name="{DynamicResource t_solo}">
+            <StackPanel><TextBlock Text="{DynamicResource t_solo}" FontSize="15" FontWeight="SemiBold"/>
+              <TextBlock Style="{StaticResource Nota}" Text="{DynamicResource t_solo_nota}"/></StackPanel>
+          </RadioButton>
+        </UniformGrid>
+
+        <TextBlock Style="{StaticResource Titulo}" Text="{DynamicResource t_mando}"/>
+        <UniformGrid Columns="2" Margin="-5,0">
+          <RadioButton x:Name="MandoXbox" GroupName="mando" Style="{StaticResource Tarjeta}" Margin="5,0" AutomationProperties.Name="Xbox 360">
+            <DockPanel><Image x:Name="ImgXbox" Width="124" Height="76"/><TextBlock Text="Xbox 360" FontSize="17" FontWeight="SemiBold" Margin="18,0,0,0" VerticalAlignment="Center"/></DockPanel>
+          </RadioButton>
+          <RadioButton x:Name="MandoPs4" GroupName="mando" Style="{StaticResource Tarjeta}" Margin="5,0" AutomationProperties.Name="PS4">
+            <DockPanel><Image x:Name="ImgPs4" Width="124" Height="76"/><StackPanel Margin="18,0,0,0" VerticalAlignment="Center"><TextBlock Text="PS4" FontSize="17" FontWeight="SemiBold"/>
+              <TextBlock Style="{StaticResource Nota}" Text="{DynamicResource t_giro}"/></StackPanel></DockPanel>
+          </RadioButton>
+        </UniformGrid>
+
+        <TextBlock Style="{StaticResource Titulo}" Text="{DynamicResource t_botones}"/>
+        <Grid Height="88">
+          <UniformGrid x:Name="PanelBotones" Columns="2" Margin="-5,0">
+            <RadioButton x:Name="BotonesXbox" GroupName="botones" Style="{StaticResource Tarjeta}" Margin="5,0" AutomationProperties.Name="{DynamicResource t_nombre_xbox}">
+              <DockPanel><Image x:Name="ImgBotonesXbox" Width="60" Height="60"/><StackPanel Margin="16,0,0,0" VerticalAlignment="Center"><TextBlock Text="Xbox" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock Style="{StaticResource Nota}" Text="{DynamicResource t_botones_xbox}"/></StackPanel></DockPanel>
+            </RadioButton>
+            <RadioButton x:Name="BotonesNintendo" GroupName="botones" Style="{StaticResource Tarjeta}" Margin="5,0" AutomationProperties.Name="{DynamicResource t_nombre_nintendo}">
+              <DockPanel><Image x:Name="ImgBotonesNintendo" Width="60" Height="60"/><StackPanel Margin="16,0,0,0" VerticalAlignment="Center"><TextBlock Text="Nintendo" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock Style="{StaticResource Nota}" Text="{DynamicResource t_botones_nintendo}"/></StackPanel></DockPanel>
+            </RadioButton>
+          </UniformGrid>
+          <Border x:Name="PanelPs4" Background="{StaticResource Panel}" CornerRadius="10" Padding="16,10">
+            <DockPanel><Image x:Name="ImgBotonesPs4" Width="60" Height="60"/>
+              <TextBlock Style="{StaticResource Nota}" Margin="16,0,0,0" VerticalAlignment="Center" Text="{DynamicResource t_botones_ps4}"/></DockPanel>
+          </Border>
+        </Grid>
+      </StackPanel>
+
+      <Button x:Name="Conectar" Style="{StaticResource Principal}" Height="50" Margin="0,20,0,0" IsDefault="True"/>
+    </StackPanel>
+  </ScrollViewer>
+
+  <Border x:Name="Capa" Background="#0B121F" Visibility="Collapsed">
+    <StackPanel MaxWidth="540" Margin="24" VerticalAlignment="Center">
+      <Image x:Name="ImgCapa" Height="130" Margin="0,0,0,22"/>
+      <TextBlock x:Name="CapaTitulo" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+      <TextBlock x:Name="CapaTexto" FontSize="15" LineHeight="22" Foreground="{StaticResource Suave}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+      <ProgressBar x:Name="CapaBarra" Height="8" Margin="0,20,0,0" Background="#26384F" Foreground="#31D4C3" BorderThickness="0" AutomationProperties.Name="Descarga"/>
+      <Button x:Name="CapaSi" Style="{StaticResource Principal}" Height="50" Margin="0,24,0,0"/>
+      <Button x:Name="CapaNo" Style="{StaticResource Principal}" Background="#26384F" Foreground="#EFF7FF" Height="46" Margin="0,10,0,0"/>
+    </StackPanel>
+  </Border>
+
+  <Border x:Name="CapaIdioma" Background="#0B121F" Visibility="Collapsed">
+    <StackPanel MaxWidth="400" Margin="24" VerticalAlignment="Center">
+      <Image x:Name="IconoIdioma" Width="72" Height="72"/>
+      <TextBlock Text="WUP Stream PC" FontSize="26" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+      <TextBlock Style="{StaticResource Nota}" TextAlignment="Center" FontSize="15" LineHeight="23" Margin="0,10,0,10">
+        Elige tu idioma<LineBreak/>Choose your language<LineBreak/>Escolha seu idioma<LineBreak/>Choisissez votre langue
+      </TextBlock>
+      <Button x:Name="Idioma0" Style="{StaticResource Principal}" Height="48" Margin="0,10,0,0"/>
+      <Button x:Name="Idioma1" Style="{StaticResource Principal}" Height="48" Margin="0,10,0,0"/>
+      <Button x:Name="Idioma2" Style="{StaticResource Principal}" Height="48" Margin="0,10,0,0"/>
+      <Button x:Name="Idioma3" Style="{StaticResource Principal}" Height="48" Margin="0,10,0,0"/>
+    </StackPanel>
+  </Border>
+  </Grid>
+</Window>

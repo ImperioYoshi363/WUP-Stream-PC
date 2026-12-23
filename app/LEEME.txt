@@ -1,0 +1,40 @@
+WUP STREAM PC 1.0
+=================
+
+Usa el GamePad de Wii U como pantalla y mando de la PC, o solo como mando. No hace falta la Wii U mientras juegas.
+
+Qué necesitas
+- Windows 10 (1803) u 11 de 64 bits.
+- Un GamePad de Wii U con wup-homebrew (github.com/ravensclawx/wup-homebrew), en la misma red que la PC.
+- El controlador ViGEmBus, que crea el mando virtual. Si falta, el programa pide permiso para descargarlo de su página
+  oficial (github.com/nefarius/ViGEmBus) e instalarlo. Sin él no se puede usar.
+
+Cómo se usa
+1. Descomprime la carpeta completa. No separes "WUP Stream PC.exe" de "wup_motor.exe".
+2. En el GamePad, abre Stream (botón - del Homebrew Menu), o la app WUP Stream si la tienes.
+3. Abre "WUP Stream PC.exe" y elige el idioma. Si Windows pregunta por la red, permite solo redes privadas.
+   El programa no está firmado, así que Windows puede avisar de que no lo conoce.
+4. Cuando diga "GamePad encontrado", elige el uso y el mando, y pulsa Conectar.
+   Si no lo detecta, escribe la IP que aparece en el menú del GamePad.
+5. Para terminar, pulsa Desconectar o cierra la ventana.
+
+Uso
+- Pantalla y mando: el GamePad muestra el monitor principal con el sonido de la PC. La pantalla táctil es el ratón.
+- Solo mando: el GamePad muestra el logo del mando elegido. Un toque lo oculta y otro lo vuelve a mostrar.
+
+Mando
+- Xbox 360, distribución Xbox: cuenta la posición. El botón de abajo del GamePad (B) es A.
+- Xbox 360, distribución Nintendo: cuenta la letra. El botón A del GamePad es A.
+- PS4: B es Cruz, A es Círculo, Y es Cuadrado, X es Triángulo, TV es el panel táctil y HOME es PS. Con giroscopio:
+  deja el GamePad quieto un par de segundos al conectar.
+- En el Stream del Homebrew Menu, HOME abre el menú del propio GamePad.
+
+Idioma
+- Se elige la primera vez y queda guardado. Para cambiarlo, pulsa el botón de arriba a la derecha (sin estar conectado).
+
+Si algo falla
+- "WUP Stream PC.log", en esta carpeta, guarda el detalle de las últimas conexiones.
+- Si un juego no responde, desconecta otros mandos: puede estar usando otro como jugador 1.
+
+Software libre, GPL-3.0 o posterior. Código fuente: github.com/ImperioYoshi363/WUP-Stream-PC
+Basado en libwupstream, de ravensclawx; contiene x264 y ViGEmClient. Más en THIRD_PARTY_NOTICES.md.
