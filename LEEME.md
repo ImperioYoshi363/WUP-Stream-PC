@@ -31,9 +31,13 @@ El programa no está firmado, así que Windows puede avisar de que no lo conoce.
 
 ## Qué se ha probado
 
-En una PC (Ryzen 5 5600X, RTX 3060, Windows 11) y un GamePad con la app WUP Stream anterior: los dos usos, Xbox 360 y PS4, a
-59.9 imágenes por segundo. El **Stream** del Homebrew Menu (protocolo 3) solo se ha comprobado con un GamePad simulado, y los
-portátiles con dos gráficas no se han probado. Si algo falla, `WUP Stream PC.log` guarda el detalle de cada conexión.
+En una PC (Ryzen 5 5600X, RTX 3060, Windows 11) y un GamePad real:
+
+- **Stream** del Homebrew Menu (wup-homebrew 2.10.1): pantalla y mando de PS4, 59.7 imágenes por segundo, con todos los
+  botones y la pantalla táctil. Solo mando y el mando de Xbox 360 aún no se han probado ahí.
+- La app WUP Stream anterior: los dos usos, Xbox 360 y PS4, a 59.9 imágenes por segundo.
+
+Los portátiles con dos gráficas no se han probado. Si algo falla, `WUP Stream PC.log` guarda el detalle de cada conexión.
 
 ## Cómo compilarlo
 

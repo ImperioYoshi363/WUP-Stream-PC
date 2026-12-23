@@ -31,9 +31,13 @@ The program is not signed, so Windows may warn that it does not know it. The fir
 
 ## Tested so far
 
-On one PC (Ryzen 5 5600X, RTX 3060, Windows 11) and one GamePad with the older WUP Stream app: both uses, Xbox 360 and PS4,
-59.9 frames a second. The Homebrew Menu's **Stream** (protocol 3) has only been checked against a simulated GamePad, and
-laptops with two graphics chips not at all. Reports are welcome; `WUP Stream PC.log` has the details of each connection.
+On one PC (Ryzen 5 5600X, RTX 3060, Windows 11) and a real GamePad:
+
+- The Homebrew Menu's **Stream** (wup-homebrew 2.10.1): screen and PS4 controller, 59.7 frames a second, with every button
+  and the touch screen. Controller only and the Xbox 360 controller have not been tried there yet.
+- The older WUP Stream app: both uses, Xbox 360 and PS4, 59.9 frames a second.
+
+Laptops with two graphics chips have not been tried. Reports are welcome; `WUP Stream PC.log` has the details of each connection.
 
 ## Building it
 
